@@ -65,7 +65,7 @@
 /* The fan's fade ended above the corners of the outer photos. */
 [data-node-id="147:2762"]{box-shadow:0 180px 0 #000}
 /* The centre figure fades out at the thighs instead of ending in a straight cut. */
-[data-node-id="147:2764"]{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 84%,transparent 99%)}
+[data-node-id="147:2764"]{-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 95%);mask-image:linear-gradient(180deg,#000 76%,transparent 95%)}
 /* Softer diagonal light on the three cards. */
 .places-glass-light{opacity:.55}
 /* Apple Health is the only integration: give its badge the weight of the row it replaced. */
