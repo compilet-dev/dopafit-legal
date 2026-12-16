@@ -307,7 +307,8 @@
         // Emphasize as soon as the matching native view starts appearing. Only
         // the connector waits for the .6s slot/focus geometry to settle.
         const emphasis=sourceValue('a-48','STYLE_OPACITY',40+weights[i]*8);
-        label.style.opacity=String(emphasis*entryOpacity);
+        // The source dims the other rows to .16, too faint to read on black.
+        label.style.opacity=String(Math.max(.5,emphasis)*entryOpacity);
         label.setAttribute('aria-selected',String(i===active));
       });
       if(active!==lastActive){

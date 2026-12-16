@@ -43,7 +43,7 @@
 .m-screen{position:relative;width:100%;height:100%;border-radius:calc(var(--pw)*.138);overflow:hidden;background:#000}
 .m-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.015);transition:opacity .5s ease,transform .7s var(--m-ease)}
 .m-screen img.is-on{opacity:1;transform:none}
-.m-step-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;flex:none}
+.m-step-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;flex:none}
 .m-step-bars .m-bar{position:relative}
 .m-steps{list-style:none;margin:0;padding:0;width:100%;display:grid;flex:none;min-height:52px}
 .m-steps li{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:18px;line-height:24px;font-weight:600;color:#fff;opacity:0;translate:0 10px;transition:opacity .35s ease,translate .45s var(--m-ease)}
@@ -87,11 +87,12 @@
 .m-rail-item::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125.99025157704725deg,transparent 42%,rgba(255,255,255,.11) 50%,transparent 58%);mix-blend-mode:screen}
 
 /* Sections 6–7 */
-.m-integrations .m-clone{max-width:360px}
-.m-missed .m-clone{max-width:none;width:min(112vw,520px);margin:0 -6vw}
+.m-integrations .m-clone{max-width:360px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 98%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 98%)}
+.m-missed .m-clone{max-width:none;width:min(94vw,520px);margin:0 calc(50% - min(47vw,260px));overflow:visible}
+.m-missed{overflow-x:clip}
 
 /* FAQ (details/summary) */
-.m-faq{align-items:stretch}
+.m-faq{align-items:stretch;box-sizing:border-box;width:100%;max-width:calc(640px + 2*var(--m-pad));margin-inline:auto}
 .m-faq-list{display:flex;flex-direction:column;border-top:1px solid var(--m-line)}
 .m-faq-item{border-bottom:1px solid var(--m-line)}
 .m-faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font-size:16px;line-height:22px;font-weight:600;cursor:pointer}
@@ -154,7 +155,7 @@
 .m-header{max-width:760px;margin-inline:auto}
 .m-s2 .m-fan{max-width:1100px}
 .m-footer{--m-pad:max(20px,calc((100vw - 800px)/2))}
-.m-cta{min-height:44px}
+.m-cta{min-height:44px;white-space:nowrap;flex:none}
 /* Source orbit panels still reveal one at a time; only their readable overflow
    pans through the existing scroll slot. The heading/figure stay pinned. */
 .m-orbit-head .m-orbit-title{font-size:24px;line-height:1.18;max-width:28ch}

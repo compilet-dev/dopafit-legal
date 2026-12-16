@@ -20,8 +20,8 @@
  .m-h2>span{display:block;white-space:nowrap}
  .m-footer .m-eyebrow,.m-footer .m-link,.m-footer .m-fine{font-size:14px;line-height:1.5}
  .m-footer .m-copy{font-size:16px;line-height:1.5}
- .m-footer-cols{grid-template-columns:.85fr 1.15fr 1fr;gap:12px}
- .m-footer .m-link{overflow-wrap:anywhere}
+ .m-footer-cols{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 8px}
+ .m-footer .m-link{white-space:nowrap}
 }
 
 [data-node-id="147:3014"],[data-node-id="147:3019"],[data-node-id="147:3023"]{right:auto!important;height:auto;transform:none}
@@ -51,3 +51,6 @@ html:not(.is-mobile) :is([data-node-id="147:3015"],[data-node-id="147:3020"],[da
 html:not(.is-mobile) :is([data-node-id="147:3015"],[data-node-id="147:3020"],[data-node-id="147:3024"])>div{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;transform:none!important}
 
 html:not(.is-mobile) :is([data-node-id="147:3027"],[data-node-id="147:3028"]) p{line-height:1.5}
+/* Narrow phones: the support address stays on one line. */
+@media(max-width:429px){.m-footer .m-link{font-size:13px}}
+@media(max-width:374px){.m-footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
