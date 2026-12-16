@@ -1,0 +1,12 @@
+{
+  "name": "dopafit-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "dev": "node tools/serve.mjs src",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/serve.mjs dist",
+    "test": "node --test tools/*.test.mjs"
+  }
+}

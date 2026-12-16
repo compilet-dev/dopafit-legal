@@ -1,0 +1,78 @@
+/* Orbit ring progress (orbit-ring.js). Lime #b8f24a is the ring/dot colour already used in orbit.css. */
+.orbit-ring.has-ring-svg>[data-node-id="147:2857"],.orbit-ring.has-ring-svg>[data-node-id="147:2858"]{opacity:0}
+.orbit-ring-svg{position:absolute;overflow:visible;pointer-events:none}
+.orbit-ring-svg circle{fill:none}
+.orbit-ring-track{stroke:rgba(184,242,74,.22);stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;
+  opacity:0;transition:opacity .9s ease}
+.orbit-ring-svg[data-live=true] .orbit-ring-track{opacity:1}
+.orbit-ring-reveal{stroke:#fff;stroke-width:24;stroke-dasharray:0 1;transition:stroke-dasharray .45s cubic-bezier(.22,1,.36,1)}
+.orbit-ring-lit{stroke:#b8f24a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:14 12;
+  filter:drop-shadow(0 0 6px rgba(184,242,74,.85)) drop-shadow(0 0 18px rgba(184,242,74,.45));
+  animation:orbit-ring-run 1.6s linear infinite}
+.orbit-ring-full{stroke:#b8f24a;stroke-width:3.5;opacity:0;transition:opacity .7s ease .5s;
+  filter:drop-shadow(0 0 8px rgba(184,242,74,.75)) drop-shadow(0 0 24px rgba(184,242,74,.35))}
+.orbit-ring-svg[data-full=true] .orbit-ring-full{opacity:1}
+@keyframes orbit-ring-run{to{stroke-dashoffset:-26}}
+@media(prefers-reduced-motion:reduce){.orbit-ring-lit{animation:none}.orbit-ring-reveal,.orbit-ring-track,.orbit-ring-full{transition:none}}
+.orbit-ring-origin{position:absolute;left:0;top:0;width:0;height:0}
+.m-orbit .has-ring-svg>[data-node-id="147:2857"],.m-orbit .has-ring-svg>[data-node-id="147:2858"]{opacity:0}
+.m-orbit .has-ring-svg>.orbit-ring-svg{z-index:0}
+
+/* Orbit captions (user 2026-11-18: "chữ chỗ này khó thấy"): the orbit stage is scaled to fit the screen, so the Figma
+   16px captions ended up ~9px on a laptop. Larger, brighter text in a wider box (design estimate). */
+[data-node-id="147:2910"],[data-node-id="147:2911"],[data-node-id="147:2912"],[data-node-id="147:2913"]{font-size:28px!important;line-height:1.42!important;color:#f2f2f2!important;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.85)}
+[data-node-id="147:2910"],[data-node-id="147:2911"]{width:370px!important}
+[data-node-id="147:2912"]{width:330px!important}
+[data-node-id="147:2913"]{width:440px!important}
+[data-node-id="147:2910"] *,[data-node-id="147:2911"] *,[data-node-id="147:2912"] *,[data-node-id="147:2913"] *{font-size:inherit!important;line-height:inherit!important}
+/* Narrower desktop/tablet windows: slightly smaller caption boxes so the side panels (kept on screen) do not cover them. */
+@media (max-width:1199px){
+  [data-node-id="147:2910"],[data-node-id="147:2911"],[data-node-id="147:2912"],[data-node-id="147:2913"]{font-size:24px!important}
+  [data-node-id="147:2910"],[data-node-id="147:2911"]{width:290px!important}
+  [data-node-id="147:2912"]{width:260px!important}
+  [data-node-id="147:2913"]{width:360px!important}
+}
+/* User 2026-11-18: no lime scan line over the centre figure (orbit.css .ui-body-scan); the muscles still light up. */
+.ui-body-scan{display:none!important}
+/* Rest timer ("Nghỉ") keeps its phone bezel and the bezel's original 96px bottom corners (user 2026-11-18). The card
+   sits 20px inside the bezel on the left, right and bottom (was 25 / 4 / 50px), and its bottom corners follow the
+   bezel: 96 − 20 = 76px. Screenshot-pixel units, like orbit.css. */
+.ui-rest-frame{left:27px!important;width:517px!important;height:376px!important}
+.ui-rest-screen .ui-rest,.m-ui-rest .ui-rest{border-radius:34px 34px 76px 76px!important}
+/* Weekly goal UI framed like the other app UIs (user 2026-11-18): rounded phone screen with the same dark bezel
+   ring as the set log (orbit.css .ui-set: #232323 + #0b0b0b rings), on the visible (cropped) screen box. */
+[data-node-id="147:2916"]{border-radius:40px;box-shadow:0 0 0 4px #232323,0 0 0 6px #0b0b0b}
+.m-ui-goal{border-radius:30px!important;box-shadow:0 0 0 6px #1b1d18,0 0 0 7px #34382f,0 40px 80px -30px #000}
+.m-ui-goal .ui-goal{box-shadow:none;border-radius:0}
+/* Weekly goal card: more room above the title (user 2026-11-18 "thiếu padding top"): the visible window grows 22px
+   upward on desktop (147:2916 clip box, 147:2917 screen inside it); the phone crop starts 30 screenshot px higher. */
+[data-node-id="147:2916"]{top:7150px!important;height:561.358px!important}
+[data-node-id="147:2917"]{top:-9px!important}
+/* Set log ("Cuốn tay với thanh EZ"), user 2026-11-18: keep the original rounded bottom bezel (orbit.css .ui-set),
+   and make the top a cut that fades out like the rest timer's top edge. The panel box grows 70px upward (for the fade)
+   and 16px at the sides/bottom (so the bezel ring is no longer clipped); the window (147:2914 > child) stays where it
+   was, and only the empty area above the title falls in the fade, so the title is shown in full. */
+[data-node-id="147:2914"]{top:6404px!important;left:235px!important;width:387px!important;height:447px!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 66px);mask-image:linear-gradient(180deg,transparent 0,#000 66px)}
+[data-node-id="147:2914"] .ui-screen{overflow:visible}
+[data-node-id="147:2914"] .ui-set{overflow:hidden} /* chips row stays inside the bezel (user 2026-11-18) */
+[data-node-id="147:2914"]>.f251{inset:70px 16px 16px 16px;overflow:visible;clip-path:inset(-70px -16px -16px -16px)}
+.m-ui-set{border-radius:0 0 30px 30px!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px);mask-image:linear-gradient(180deg,transparent 0,#000 40px)}
+.m-ui-set .ui-set{box-shadow:none;border-radius:0}
+.m-ui-set::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:6px solid #1b1d18;border-top:0;border-radius:0 0 30px 30px;box-shadow:inset 0 -1px 0 0 #34382f}
+/* Recovery phone (body map) is cropped at the bottom; fade it out there instead of a hard cut, like the rest timer's
+   top edge (user 2026-11-18). The fade sits below the colour legend ("Cần nghỉ ngơi… / Trong buổi tập hôm nay"), so
+   the text stays fully visible: the window is taller (desktop 669 → 780px; phone crop 1060 → 1240 screenshot px). */
+[data-node-id="147:2899"]{height:780px!important}
+[data-node-id="147:2899"]{-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,#000 85%,transparent 100%)}
+.m-ui-recovery{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
+/* Full ring thinner (user 2026-11-18 "line mỏng thôi"): 1.5px line, softer glow. */
+.orbit-ring-full{stroke-width:1.5;filter:drop-shadow(0 0 5px rgba(184,242,74,.6))}
+.m-orbit .orbit-ring-full{vector-effect:non-scaling-stroke;stroke-width:1.5}
+
+/* Source dot reveal/lift stays intact. Pending dots remain dark until the
+   ring mask's actual leading edge reaches their boundary (orbit-ring.js). */
+.orbit-dot[data-ring-reached=false]{filter:brightness(.28) drop-shadow(0 10px 24px #0007);transition:opacity .45s,--dotscale .6s cubic-bezier(.3,1.4,.5,1),box-shadow .45s,filter .1s linear}
+.orbit-dot[data-ring-reached=true]{transition:opacity .45s,--dotscale .6s cubic-bezier(.3,1.4,.5,1),box-shadow .45s,filter .1s linear}
+@media(prefers-reduced-motion:reduce){.orbit-dot[data-ring-reached]{filter:none;transition:none}}
+.motion-off .orbit-dot[data-ring-reached]{filter:none;transition:none}
