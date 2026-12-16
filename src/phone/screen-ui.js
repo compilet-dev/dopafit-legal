@@ -118,9 +118,8 @@ export function createPhoneScreen(workout,featureImage,redraw,{connectRecording=
       }
       float reflectedWindow(vec2 direction,vec2 center,vec2 extent) {
         vec2 pane=direction-center;
-        vec2 edge=1.0-smoothstep(extent-0.014,extent+0.014,abs(pane));
-        float frame=smoothstep(0.005,0.014,abs(pane.x))*smoothstep(0.004,0.010,abs(pane.y));
-        return edge.x*edge.y*mix(0.12,1.0,frame);
+        // One soft studio light: no pane edges or frame lines across the app UI.
+        return 1.0-smoothstep(0.15,1.45,length(pane/extent));
       }
       void main() {
         vec3 display=texture2D(screenMap,vScreenUv).rgb;
@@ -155,7 +154,7 @@ export function createPhoneScreen(workout,featureImage,redraw,{connectRecording=
         float left=reflectedWindow(direction,vec2(-0.86,-0.13),vec2(0.19,0.11));
         float front=reflectedWindow(direction,vec2(0.11,0.07),vec2(0.11,0.083));
         float right=reflectedWindow(direction,vec2(0.91,0.044),vec2(0.21,0.12));
-        float reflection=(0.19*max(max(left,front),right)+0.006*pow(grazing,3.0))*reflectionStrength;
+        float reflection=(0.11*max(max(left,front),right)+0.006*pow(grazing,3.0))*reflectionStrength;
         gl_FragColor=vec4(display+(1.0-display)*vec3(0.90,0.95,1.0)*reflection,1.0);
         #include <colorspace_fragment>
       }`

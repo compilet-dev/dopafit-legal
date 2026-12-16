@@ -34,11 +34,13 @@ export async function mountCalendar3D(host){
   root.traverse(mesh=>{
     if(!mesh.isMesh)return;
     mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+    // Shorten the two rings from their top edge, so they no longer cover the month and year.
+    if(mesh.name.startsWith('Chrome_binding_ring')||mesh.name.startsWith('Chrome binding ring')){mesh.scale.z=.66;mesh.position.z=-2.69*(1-.66);}
     if(mesh.name.startsWith('Page_')){
       mesh.material=mesh.material.clone();mesh.material.metalness=0;mesh.material.roughness=.72;
       // Keep the translated source texture legible under studio light.
       if(mesh.material.map){mesh.material.emissive.set(0xffffff);mesh.material.emissiveMap=mesh.material.map;mesh.material.emissiveIntensity=.12;}
-      else{mesh.material.emissive.set(0x30343c);mesh.material.emissiveIntensity=.5;}
+      else{mesh.material.color.multiplyScalar(.4);mesh.material.emissive.set(0x30343c);mesh.material.emissiveIntensity=.35;}
       const month=Number(mesh.name.split('_')[1]);
       if(month<3){mesh.material.transparent=true;fading.push({mesh,month});}
     }

@@ -60,3 +60,13 @@
 /* The white diagonal reflection in the place cards (Figma gradient on 147:2919/2920/2921) moves with the scroll like
    the glass light above it (sections-scene.js sets --glass-x as the cards pass through the viewport). */
 [data-node-id="147:2919"],[data-node-id="147:2920"],[data-node-id="147:2921"]{background-size:170% 100%!important;background-repeat:no-repeat!important;background-position:var(--glass-x,50%) 0!important}
+
+/* Lighting and edge clean-up, 2026-12-16 */
+/* The fan's fade ended above the corners of the outer photos. */
+[data-node-id="147:2762"]{box-shadow:0 180px 0 #000}
+/* The centre figure fades out at the thighs instead of ending in a straight cut. */
+[data-node-id="147:2764"]{-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);mask-image:linear-gradient(180deg,#000 84%,transparent 99%)}
+/* Softer diagonal light on the three cards. */
+.places-glass-light{opacity:.55}
+/* Apple Health is the only integration: give its badge the weight of the row it replaced. */
+[data-node-id="147:3190"]{scale:1.4}

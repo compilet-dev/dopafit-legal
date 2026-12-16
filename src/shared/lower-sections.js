@@ -30,7 +30,7 @@
   // Localize the original vector progress caption without altering its values.
   const calendarCount=q(2944);
   if(calendarCount){calendarCount.classList.add('calendar-count');calendarCount.style.maskImage='none';calendarCount.replaceChildren();calendarCount.innerHTML='<span>18</span><small>out of</small><span>31</span>';}
-  const muscle=q(2935);if(muscle){const label=document.createElement('span');label.className='places-muscle-label';label.textContent='(Chest)';muscle.append(label);}
+  const muscle=q(2935);if(muscle){const label=document.createElement('span');label.className='places-muscle-label';label.setAttribute('aria-hidden','true');muscle.append(label);}
   if(window.DopafitMobile)return;
 
   const offsetTo=n=>{let x=0,y=0,e=n;while(e&&e!==canvas){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return {x,y};};
